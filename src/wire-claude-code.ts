@@ -94,12 +94,10 @@ async function main(): Promise<void> {
 }
 
 function resolveSettingsPath(): string {
-  // Claude Code looks for either of these. Prefer ~/.claude/settings.json.
-  const primary = join(homedir(), '.claude', 'settings.json');
-  const legacy = join(homedir(), '.claude.json');
-  if (existsSync(primary)) return primary;
-  if (existsSync(legacy)) return legacy;
-  return primary; // fresh install — write to the modern location
+  // Claude Code reads user-scoped MCP servers from ~/.claude.json, not
+  // ~/.claude/settings.json. The settings.json file holds permissions and
+  // other preferences; mcpServers there are silently ignored.
+  return join(homedir(), '.claude.json');
 }
 
 function loadSettings(path: string): ClaudeSettings {
